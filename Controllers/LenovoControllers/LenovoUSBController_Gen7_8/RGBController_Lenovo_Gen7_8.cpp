@@ -407,7 +407,21 @@ void LenovoRGBController_Gen7_8::SetupZones()
     }
     else
     {
-        lenovo_zones.push_back(legion7_gen7and8_kbd_ansi);
+        /*-----------------------------------------------------*\
+        | Layout codes 16-40 are ISO, anything else is ANSI     |
+        \*-----------------------------------------------------*/
+        uint8_t keyboard_id = controller->getKeyboardId();
+
+        LOG_DEBUG("[Lenovo Gen 7 Controller] keyboard layout id: %u", keyboard_id);
+
+        if(keyboard_id >= 16 && keyboard_id <= 40)
+        {
+            lenovo_zones.push_back(legion7_gen7and8_kbd_iso);
+        }
+        else
+        {
+            lenovo_zones.push_back(legion7_gen7and8_kbd_ansi);
+        }
     }
 
     if(!IsKeyboardOnlyDevice(controller->getPid()))

@@ -237,6 +237,24 @@ uint8_t LenovoGen7And8USBController::getCurrentProfileId()
     return response.size()>4?response[4]:0x01;
 }
 
+uint8_t LenovoGen7And8USBController::getKeyboardId()
+{
+    /*---------------------------------------------------------*\
+    | Information query 0x04 reports the keyboard layout code   |
+    | in byte 4 (same query the Legion Y7xx devices use).       |
+    | Gen 10 uses a different packet format and is not queried. |
+    \*---------------------------------------------------------*/
+    if(UsesGen10PacketFormat(pid))
+    {
+        return 0x00;
+    }
+
+    uint8_t buffer[PACKET_SIZE] = {REPORT_ID, GET_KEYBOARD_ID};
+    vector<uint8_t> response = getFeatureReport(buffer, PACKET_SIZE);
+
+    return response.size()>4?response[4]:0x00;
+}
+
 uint8_t LenovoGen7And8USBController::getCurrentBrightness()
 {
     uint8_t buffer[PACKET_SIZE] = {REPORT_ID, GET_BRIGHTNESS, 0xC0, 0x03};

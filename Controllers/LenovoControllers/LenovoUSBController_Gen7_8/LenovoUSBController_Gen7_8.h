@@ -25,6 +25,7 @@
 #define REPORT_ID                 0x07
 #define DIRECT_MODE               0xA1
 #define SWITCH_PROFILE            0xC8
+#define GET_KEYBOARD_ID           0x04
 #define GET_ACTIVE_PROFILE        0xCA
 #define SAVE_PROFILE              0xCB
 #define GET_PROFILE               0xCC
